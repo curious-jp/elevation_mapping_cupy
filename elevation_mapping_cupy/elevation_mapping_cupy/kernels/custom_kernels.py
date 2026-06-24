@@ -19,6 +19,7 @@ def map_utils(
 ):
     util_preamble = string.Template(
         """
+        #include <cupy/float16.cuh>
         __device__ float16 clamp(float16 x, float16 min_x, float16 max_x) {
 
             return max(min(x, max_x), min_x);
@@ -360,6 +361,7 @@ def average_map_kernel(width, height, max_variance, initial_variance):
         out_params="raw U map",
         preamble=string.Template(
             """
+            #include <cupy/float16.cuh>
             __device__ int get_map_idx(int idx, int layer_n) {
                 const int layer = ${width} * ${height};
                 return layer * layer_n + idx;
@@ -406,6 +408,7 @@ def dilation_filter_kernel(width, height, dilation_size):
         out_params="raw U newmap, raw U newmask",
         preamble=string.Template(
             """
+            #include <cupy/float16.cuh>
             __device__ int get_map_idx(int idx, int layer_n) {
                 const int layer = ${width} * ${height};
                 return layer * layer_n + idx;
@@ -471,6 +474,7 @@ def normal_filter_kernel(width, height, resolution):
         out_params="raw U newmap",
         preamble=string.Template(
             """
+            #include <cupy/float16.cuh>
             __device__ int get_map_idx(int idx, int layer_n) {
                 const int layer = ${width} * ${height};
                 return layer * layer_n + idx;
@@ -534,6 +538,7 @@ def polygon_mask_kernel(width, height, resolution):
         out_params="raw U mask",
         preamble=string.Template(
             """
+            #include <cupy/float16.cuh>
             __device__ struct Point
             {
                 int x;

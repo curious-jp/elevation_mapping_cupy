@@ -25,6 +25,7 @@ def sum_kernel(
         out_params="raw U map, raw U newmap",
         preamble=string.Template(
             """
+            #include <cupy/float16.cuh>
                 __device__ int get_map_idx(int idx, int layer_n) {
                     const int layer = ${width} * ${height};
                     return layer * layer_n + idx;
@@ -60,6 +61,7 @@ def sum_compact_kernel(
         out_params=" raw U newmap",
         preamble=string.Template(
             """
+            #include <cupy/float16.cuh>
                 __device__ int get_map_idx(int idx, int layer_n) {
                     const int layer = ${width} * ${height};
                     return layer * layer_n + idx;
@@ -95,6 +97,7 @@ def sum_max_kernel(
         out_params=" raw U newmap",
         preamble=string.Template(
             """
+            #include <cupy/float16.cuh>
                 __device__ int get_map_idx(int idx, int layer_n) {
                     const int layer = ${width} * ${height};
                     return layer * layer_n + idx;
@@ -132,6 +135,7 @@ def alpha_kernel(
         out_params="raw U newmap",
         preamble=string.Template(
             """
+            #include <cupy/float16.cuh>
                 __device__ int get_map_idx(int idx, int layer_n) {
                     const int layer = ${width} * ${height};
                     return layer * layer_n + idx;
@@ -172,6 +176,7 @@ def average_kernel(
         out_params="raw U map",
         preamble=string.Template(
             """
+            #include <cupy/float16.cuh>
             __device__ int get_map_idx(int idx, int layer_n) {
                 const int layer = ${width} * ${height};
                 return layer * layer_n + idx;
@@ -202,6 +207,7 @@ def bayesian_inference_kernel(
         out_params="raw U newmap, raw U sum_mean, raw U map",
         preamble=string.Template(
             """
+            #include <cupy/float16.cuh>
             __device__ int get_map_idx(int idx, int layer_n) {
                 const int layer = ${width} * ${height};
                 return layer * layer_n + idx;
@@ -238,6 +244,7 @@ def class_average_kernel(
         out_params="raw U map",
         preamble=string.Template(
             """
+            #include <cupy/float16.cuh>
             __device__ int get_map_idx(int idx, int layer_n) {
                 const int layer = ${width} * ${height};
                 return layer * layer_n + idx;
@@ -275,6 +282,7 @@ def add_color_kernel(
         out_params="raw V color_map",
         preamble=string.Template(
             """
+            #include <cupy/float16.cuh>
             __device__ int get_map_idx(int idx, int layer_n) {
                 const int layer = ${width} * ${height};
                 return layer * layer_n + idx;
@@ -325,6 +333,7 @@ def color_average_kernel(
         out_params="raw U map",
         preamble=string.Template(
             """
+            #include <cupy/float16.cuh>
             __device__ int get_map_idx(int idx, int layer_n) {
                 const int layer = ${width} * ${height};
                 return layer * layer_n + idx;
@@ -389,6 +398,7 @@ def map_utils(
 ):
     util_preamble = string.Template(
         """
+        #include <cupy/float16.cuh>
         __device__ float16 clamp(float16 x, float16 min_x, float16 max_x) {
 
             return max(min(x, max_x), min_x);
@@ -721,6 +731,7 @@ def average_map_kernel(width, height, max_variance, initial_variance):
         out_params="raw U map",
         preamble=string.Template(
             """
+            #include <cupy/float16.cuh>
             __device__ int get_map_idx(int idx, int layer_n) {
                 const int layer = ${width} * ${height};
                 return layer * layer_n + idx;
@@ -765,6 +776,7 @@ def dilation_filter_kernel(width, height, dilation_size):
         out_params="raw U newmap, raw U newmask",
         preamble=string.Template(
             """
+            #include <cupy/float16.cuh>
             __device__ int get_map_idx(int idx, int layer_n) {
                 const int layer = ${width} * ${height};
                 return layer * layer_n + idx;
@@ -825,6 +837,7 @@ def normal_filter_kernel(width, height, resolution):
         out_params="raw U newmap",
         preamble=string.Template(
             """
+            #include <cupy/float16.cuh>
             __device__ int get_map_idx(int idx, int layer_n) {
                 const int layer = ${width} * ${height};
                 return layer * layer_n + idx;
@@ -882,6 +895,7 @@ def polygon_mask_kernel(width, height, resolution):
         out_params="raw U mask",
         preamble=string.Template(
             """
+            #include <cupy/float16.cuh>
             __device__ struct Point
             {
                 int x;
@@ -1036,6 +1050,7 @@ def image_to_map_correspondence_kernel(resolution, width, height, tolerance_z_co
         out_params="raw U uv_correspondence, raw B valid_correspondence",
         preamble=string.Template(
             """
+            #include <cupy/float16.cuh>
             __device__ int get_map_idx(int idx, int layer_n) {
                 const int layer = ${width} * ${height};
                 return layer * layer_n + idx;
@@ -1187,6 +1202,7 @@ def average_correspondences_to_map_kernel(width, height):
         out_params="raw U new_sem_map",
         preamble=string.Template(
             """
+            #include <cupy/float16.cuh>
             __device__ int get_map_idx(int idx, int layer_n) {
                 const int layer = ${width} * ${height};
                 return layer * layer_n + idx;
@@ -1222,6 +1238,7 @@ def exponential_correspondences_to_map_kernel(width, height, alpha):
         out_params="raw U new_sem_map",
         preamble=string.Template(
             """
+            #include <cupy/float16.cuh>
             __device__ int get_map_idx(int idx, int layer_n) {
                 const int layer = ${width} * ${height};
                 return layer * layer_n + idx;
@@ -1257,6 +1274,7 @@ def color_correspondences_to_map_kernel(width, height):
         out_params="raw U new_sem_map",
         preamble=string.Template(
             """
+            #include <cupy/float16.cuh>
             __device__ int get_map_idx(int idx, int layer_n) {
                 const int layer = ${width} * ${height};
                 return layer * layer_n + idx;
